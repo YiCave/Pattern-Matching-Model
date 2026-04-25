@@ -1,0 +1,9 @@
+{
+  "output_path": "C:\\Users\\user\\Documents\\UM ACADEMICS Y2S2\\TNGD\\data\\sms_corpus.jsonl",
+  "lines_written": 74539,
+  "deduped": 15817,
+  "sources": {
+    "combined_csv": "C:\\Users\\user\\Documents\\UM ACADEMICS Y2S2\\TNGD\\datasets\\Combined-Labeled-Dataset (1).csv",
+    "uk_txt": "C:\\Users\\user\\Documents\\UM ACADEMICS Y2S2\\TNGD\\datasets\\SMSSmishCollection.txt"
+  }
+}

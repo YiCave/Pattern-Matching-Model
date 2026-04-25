@@ -1,0 +1,12 @@
+Independent merge (Approach A)
+================================
+
+1. ``integrations/llm_bundle.py`` — ``merge_ml_and_kb``, ``run_parallel_independent`` (2 threads: ML + KB), ``run_kb_branch``.
+
+2. FinHack backend: use ``services/llm_context_service.py`` and ``llm_context_route.py`` (see your FinHack ``main.py`` for ``register_llm_context_routes``).
+
+3. ``KNOWLEDGE_BASE_PATH`` (optional): absolute path to the folder that CONTAINS ``fraud_library/`` and ``integrations/`` (this ``knowledge_base`` directory). If unset, the service looks for a sibling directory ``knowledge_base`` next to the FinHack project root (parent of the ``backend/`` package).
+
+4. New HTTP endpoint: ``POST /llm_context`` with the same body as ``POST /score`` (ScoreRequest). Returns merged JSON: ``meta``, ``ml_risk`` (neural+semantic), ``pattern_knowledge`` (ontology+corpus).
+
+5. Rebuild if needed: ``python knowledge_base/scripts/build_sms_corpus.py`` so ``knowledge_base/data/sms_corpus.jsonl`` exists for dataset_anchors.

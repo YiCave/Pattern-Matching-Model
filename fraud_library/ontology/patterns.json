@@ -1,0 +1,208 @@
+{
+  "library_version": "1.0.0",
+  "patterns": [
+    {
+      "pattern_id": "SCAM_ADVANCE_FEE_001",
+      "pattern_name": "Advance Fee Scam",
+      "category": "payment_fraud",
+      "description": "Victim is asked to pay a fee, tax, or small charge first to release a larger promised benefit.",
+      "core_logic": "Payment is demanded before a promised future benefit; pressure or secrecy is common.",
+      "required_cues": ["financial_request", "future_benefit_claim"],
+      "supporting_cues": ["urgency_language", "secrecy_pressure", "authority_language", "reward_promise", "emotional_manipulation"],
+      "weakening_cues": ["transparent_process", "legitimate_billing_tone", "structured_service_layout", "non_coercive_language"],
+      "disqualifying_cues": ["verified_official_channel", "legitimate_billing_tone"],
+      "example_phrases": [
+        "Pay a small fee to release your funds",
+        "You must pay processing before we credit your account",
+        "Do not tell anyone; send the fee to unlock the reward"
+      ],
+      "risk_level_default": "high",
+      "confidence_logic": {
+        "min_required_cues_satisfied": 2,
+        "supporting_match_boost": 0.12,
+        "weakening_match_penalty": 0.18
+      },
+      "recommended_action": "warn_or_hold",
+      "explanation_template": "This resembles an advance-fee pattern: money is requested before a promised benefit, with optional urgency or secrecy.",
+      "version": "1.0.0",
+      "status": "active"
+    },
+    {
+      "pattern_id": "SCAM_IMPERSONATION_002",
+      "pattern_name": "Authority / Institution Impersonation",
+      "category": "impersonation",
+      "description": "Message frames as bank, support, or agency and guides the victim to comply.",
+      "core_logic": "Trust is borrowed from a known institution; instructions favor the attacker.",
+      "required_cues": ["impersonation_framing", "authority_language"],
+      "supporting_cues": ["urgency_language", "verification_request", "recovery_scam_framing", "threat_language"],
+      "weakening_cues": ["non_coercive_language", "transparent_process", "structured_service_layout"],
+      "disqualifying_cues": ["verified_official_channel"],
+      "example_phrases": [
+        "Your account is suspended—verify at this link",
+        "We are the security team; confirm your login now",
+        "This is official notice from your bank"
+      ],
+      "risk_level_default": "high",
+      "confidence_logic": {
+        "min_required_cues_satisfied": 2,
+        "supporting_match_boost": 0.11,
+        "weakening_match_penalty": 0.17
+      },
+      "recommended_action": "warn_or_hold",
+      "explanation_template": "The message imitates a trusted entity and steers the user with authority-style language.",
+      "version": "1.0.0",
+      "status": "active"
+    },
+    {
+      "pattern_id": "SCAM_URGENCY_003",
+      "pattern_name": "Urgency and Pressure",
+      "category": "pressure",
+      "description": "Artificial time pressure to block careful verification.",
+      "core_logic": "Urgent deadlines or consequences push immediate action before validation.",
+      "required_cues": ["urgency_language"],
+      "supporting_cues": ["threat_language", "secrecy_pressure", "emotional_manipulation", "authority_language"],
+      "weakening_cues": ["non_coercive_language", "transparent_process"],
+      "disqualifying_cues": [],
+      "example_phrases": [
+        "Act within 24 hours or your account will be closed",
+        "Urgent! Respond now",
+        "Invalid request will forfeit the reward"
+      ],
+      "risk_level_default": "medium",
+      "confidence_logic": {
+        "min_required_cues_satisfied": 1,
+        "supporting_match_boost": 0.1,
+        "weakening_match_penalty": 0.16
+      },
+      "recommended_action": "warn",
+      "explanation_template": "Strong deadline or urgency language limits time to verify legitimacy.",
+      "version": "1.0.0",
+      "status": "active"
+    },
+    {
+      "pattern_id": "SCAM_CODE_EXTRACT_004",
+      "pattern_name": "OTP / Code Extraction",
+      "category": "account_takeover",
+      "description": "Attempts to get OTP, PIN, card CVV, or one-time code outside a normal flow.",
+      "core_logic": "Secrets usable for account takeover or payment approval are elicited by message.",
+      "required_cues": ["code_extraction_attempt"],
+      "supporting_cues": ["urgency_language", "authority_language", "verification_request", "support_impersonation"],
+      "weakening_cues": ["non_coercive_language", "transparent_process", "legitimate_billing_tone"],
+      "disqualifying_cues": [],
+      "example_phrases": [
+        "Send us the code you just received to verify",
+        "Reply with your authentication PIN to confirm",
+        "Tell us your card CVV to complete the refund"
+      ],
+      "risk_level_default": "high",
+      "confidence_logic": {
+        "min_required_cues_satisfied": 1,
+        "supporting_match_boost": 0.12,
+        "weakening_match_penalty": 0.18
+      },
+      "recommended_action": "warn_or_block",
+      "explanation_template": "The message asks the user to reveal codes or secrets that are normally not shared by SMS.",
+      "version": "1.0.0",
+      "status": "active"
+    },
+    {
+      "pattern_id": "SCAM_PRIZE_005",
+      "pattern_name": "Prize or Lottery Scam",
+      "category": "social_engineering",
+      "description": "Unexpected prize, contest win, or gift used to trigger fees or data.",
+      "core_logic": "A reward is claimed without a verifiable user action; next step often involves fee or link.",
+      "required_cues": ["reward_promise"],
+      "supporting_cues": ["urgency_language", "financial_request", "future_benefit_claim", "secrecy_pressure", "prize_lottery_framing"],
+      "weakening_cues": ["transparent_process", "non_coercive_language", "legitimate_billing_tone"],
+      "disqualifying_cues": ["legitimate_billing_tone"],
+      "example_phrases": [
+        "You have WON! Call 0900 to claim",
+        "Congratulations! Your number was selected; pay courier fee to receive prize"
+      ],
+      "risk_level_default": "high",
+      "confidence_logic": {
+        "min_required_cues_satisfied": 1,
+        "supporting_match_boost": 0.1,
+        "weakening_match_penalty": 0.15
+      },
+      "recommended_action": "warn_or_hold",
+      "explanation_template": "An unsolicited or unlikely prize is offered, often followed by a cost or data request.",
+      "version": "1.0.0",
+      "status": "active"
+    },
+    {
+      "pattern_id": "SCAM_REFUND_006",
+      "pattern_name": "Refund or Reversal Scam",
+      "category": "payment_fraud",
+      "description": "Fake overpayment, refund, or account correction to steer returns or new transfers.",
+      "core_logic": "A narrative of mistaken transfer or pending refund to manipulate user actions.",
+      "required_cues": ["refund_reversal_framing"],
+      "supporting_cues": ["urgency_language", "financial_request", "authority_language", "payment_instruction_deception", "secrecy_pressure"],
+      "weakening_cues": ["transparent_process", "structured_service_layout", "legitimate_billing_tone"],
+      "disqualifying_cues": ["verified_official_channel"],
+      "example_phrases": [
+        "A wrong deposit was made; return the excess to this account",
+        "Your refund is pending—click to process reversal"
+      ],
+      "risk_level_default": "high",
+      "confidence_logic": {
+        "min_required_cues_satisfied": 1,
+        "supporting_match_boost": 0.11,
+        "weakening_match_penalty": 0.16
+      },
+      "recommended_action": "warn_or_hold",
+      "explanation_template": "Refund or correction language is used to create trust while diverting funds or data.",
+      "version": "1.0.0",
+      "status": "active"
+    },
+    {
+      "pattern_id": "SCAM_SUPPORT_007",
+      "pattern_name": "Fake Support / Helpdesk",
+      "category": "impersonation",
+      "description": "Poses as customer support to reset account or verify identity.",
+      "core_logic": "Support narrative plus verification or code demand.",
+      "required_cues": ["support_impersonation"],
+      "supporting_cues": ["code_extraction_attempt", "urgency_language", "verification_request", "authority_language"],
+      "weakening_cues": ["non_coercive_language", "transparent_process"],
+      "disqualifying_cues": ["verified_official_channel"],
+      "example_phrases": [
+        "This is the wallet team—reply with your 6 digit code to fix your issue"
+      ],
+      "risk_level_default": "high",
+      "confidence_logic": {
+        "min_required_cues_satisfied": 1,
+        "supporting_match_boost": 0.1,
+        "weakening_match_penalty": 0.17
+      },
+      "recommended_action": "warn_or_block",
+      "explanation_template": "A support or helpdesk context is faked, often to extract credentials or codes.",
+      "version": "1.0.0",
+      "status": "active"
+    },
+    {
+      "pattern_id": "SCAM_DELIVERY_008",
+      "pattern_name": "Delivery / Parcel Scam",
+      "category": "social_engineering",
+      "description": "Fake courier or package fee to phish for payment or link click.",
+      "core_logic": "A parcel is held until a fee is paid or a link is opened.",
+      "required_cues": ["delivery_impersonation"],
+      "supporting_cues": ["urgency_language", "financial_request", "reward_promise", "threat_language"],
+      "weakening_cues": ["non_coercive_language", "transparent_process"],
+      "disqualifying_cues": [],
+      "example_phrases": [
+        "Track your parcel: pay release fee 5 RM at this link",
+        "DHL: customs fee due within 2 hours"
+      ],
+      "risk_level_default": "medium",
+      "confidence_logic": {
+        "min_required_cues_satisfied": 1,
+        "supporting_match_boost": 0.09,
+        "weakening_match_penalty": 0.15
+      },
+      "recommended_action": "warn",
+      "explanation_template": "Courier or package framing creates urgency; common smishing pretext.",
+      "version": "1.0.0",
+      "status": "active"
+    }
+  ]
+}

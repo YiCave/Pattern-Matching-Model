@@ -1,0 +1,43 @@
+{
+  "description": "Closed vocabulary for evidence_type fields. Ingest and external models must map into these.",
+  "evidence_types": [
+    "urgency_language",
+    "authority_language",
+    "secrecy_pressure",
+    "financial_request",
+    "reward_promise",
+    "threat_language",
+    "verification_request",
+    "emotional_manipulation",
+    "support_impersonation",
+    "delivery_impersonation",
+    "recovery_scam_framing",
+    "code_extraction_attempt",
+    "payment_instruction_deception",
+    "future_benefit_claim",
+    "impersonation_framing",
+    "refund_reversal_framing",
+    "prize_lottery_framing",
+    "account_recovery_pressure",
+    "legitimate_billing_tone",
+    "transparent_process",
+    "non_coercive_language",
+    "structured_service_layout",
+    "verified_official_channel"
+  ],
+  "signal_aliases": {
+    "urgent": "urgency_language",
+    "urgency": "urgency_language",
+    "authority": "authority_language",
+    "secrecy": "secrecy_pressure",
+    "financial": "financial_request",
+    "payment": "financial_request",
+    "reward": "reward_promise",
+    "threat": "threat_language",
+    "verification": "verification_request",
+    "emotional": "emotional_manipulation",
+    "support_spoof": "support_impersonation",
+    "code_extract": "code_extraction_attempt",
+    "otp": "code_extraction_attempt"
+  }
+}

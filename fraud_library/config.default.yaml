@@ -1,0 +1,43 @@
+# Default thresholds; override by passing a path to load_config() or env.
+
+library_id: fraud_pattern_lib
+
+# Global defaults used when a pattern omits a field in confidence_logic.
+scoring:
+  min_confidence_for_cue: 0.25
+  disqualify_confidence_floor: 0.35
+  default_supporting_match_boost: 0.12
+  default_weakening_match_penalty: 0.18
+  required_base_score: 0.25
+  max_patterns_in_packet: 5
+
+# Retriever: max candidate patterns to score (rest come from structural filter)
+retrieval:
+  max_candidates: 32
+  keyword_prefilter: true
+  # Optional: path to numpy archive or disable embedding path (see retriever)
+  embedding:
+    enabled: false
+    model_name: "sentence-transformers/all-MiniLM-L6-v2"
+
+contradiction:
+  # If weakening_score * factor exceeds support component, add contradiction flag
+  weaken_vs_support_factor: 0.85
+  min_net_confidence_for_high_risk: 0.55
+
+# Decision hints: map max matched score to label (LLM is final arbiter in full system)
+decision:
+  high_threshold: 0.62
+  medium_threshold: 0.35
+
+# Labeled SMS corpus (built from project datasets — see knowledge_base/scripts/build_sms_corpus.py)
+# Path is relative to the project root (TNGD), or absolute.
+corpus:
+  enabled: true
+  path: "data/sms_corpus.jsonl"
+  k_neighbors: 5
+  min_similarity: 0.1
+  # If neighbors are mostly smishing in the same corpus, nudge pattern scores slightly (0 = off)
+  smishing_cohort_score_boost: 0.04
+  min_cohort_size_for_boost: 3
+  min_cohort_smishing_fraction: 0.6
