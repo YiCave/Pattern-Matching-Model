@@ -35,7 +35,7 @@ decision:
 corpus:
   enabled: true
   path: "data/sms_corpus.jsonl"
-  k_neighbors: 5
+  k_neighbors: 50
   min_similarity: 0.1
   # If neighbors are mostly smishing in the same corpus, nudge pattern scores slightly (0 = off)
   smishing_cohort_score_boost: 0.04

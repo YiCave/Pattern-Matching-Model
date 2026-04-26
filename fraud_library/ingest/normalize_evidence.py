@@ -90,7 +90,8 @@ def _heuristic_atoms(text: str) -> list[EvidenceAtom]:
     # Authority / bank / support
     if re.search(
         r"\b(bank|support team|customer care|helpline|fraud (team|alerts?)|"
-        r"security (team|centre|center)|wallet team|service desk)\b",
+        r"security (team|centre|center)|wallet team|service desk|"
+        r"unusual activity|account (locked|suspended|blocked)|been temporarily|our (account|system))\b",
         t,
     ):
         add("authority_language", 0.55, "supports_fraud", "Institution/support wording")
